@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lost Civilizations Tours — Collect places. Collect questions. Discover yourself.</title>
+<meta name="description" content="Not a trip. An expedition. Collect places, collect questions, discover yourself. Explorer Passport, world map of mysteries and small-group expeditions for modern explorers.">
+<meta name="theme-color" content="#08070a">
+<meta property="og:title" content="Lost Civilizations Tours">
+<meta property="og:description" content="Collect places. Collect questions. Discover yourself.">
+<meta property="og:image" content="assets/poster.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader">
+  <div class="pre-inner">
+    <svg class="pre-compass" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width=".5" opacity=".25"/>
+      <g class="pre-needle">
+        <path d="M50 8 L57 50 L50 92 L43 50 Z" fill="currentColor" opacity=".9"/>
+        <path d="M8 50 L50 43 L92 50 L50 57 Z" fill="currentColor" opacity=".45"/>
+      </g>
+      <circle cx="50" cy="50" r="4" fill="currentColor"/>
+    </svg>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-txt" data-i18n="pre.txt">Charting the route…</div>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="scrollbar" id="scrollbar" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="Lost Civilizations Tours">
+    <img src="assets/logo.webp" alt="Lost Civilizations Tours">
+    <span>
+      <b>Lost Civilizations</b>
+      <i>Tours</i>
+    </span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#manifesto" data-i18n="nav.manifesto">Manifesto</a>
+    <a href="#method" data-i18n="nav.method">Method</a>
+    <a href="#atlas" data-i18n="nav.atlas">The Map</a>
+    <a href="#journal" data-i18n="nav.journal">The Journal</a>
+    <a href="#levels" data-i18n="nav.levels">Levels</a>
+    <a href="#passport" data-i18n="nav.passport">Passport</a>
+    <a href="#expedition" data-i18n="nav.expedition">Expedition</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" id="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">EN</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="it">IT</button>
+    </div>
+    <a href="#join" class="btn btn-sm magnetic" data-i18n="nav.cta">Join</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" data-parallax="0.18">
+    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3435e49-11de-4980-b356-6cd9f556f0c5.png" alt="">
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <p class="eyebrow reveal" data-i18n="hero.eyebrow">It's not just history. It's a mystery.</p>
+    <div class="hero-emblem reveal" data-d="1">
+      <img src="assets/logo.webp" alt="Lost Civilizations Tours">
+    </div>
+    <h1 class="hero-title reveal" data-d="2">
+      <span class="line" data-i18n="hero.t1">Collect places.</span>
+      <span class="line gold" data-i18n="hero.t2">Collect questions.</span>
+      <span class="line" data-i18n="hero.t3">Discover yourself.</span>
+    </h1>
+    <p class="hero-sub reveal" data-d="3" data-i18n="hero.sub">This is not a trip. It's an expedition. For modern explorers.</p>
+    <div class="hero-cta reveal" data-d="4">
+      <a href="#expedition" class="btn magnetic" data-i18n="hero.cta1">Begin the expedition</a>
+      <a href="#manifesto" class="btn ghost magnetic" data-i18n="hero.cta2">Read the manifesto</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-i18n="hero.scroll">Scroll</span><i></i></div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track" id="mqTrack"></div>
+</div>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="sec" id="manifesto">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="man.kicker">The Manifesto</p>
+      <h2 class="sec-title" data-i18n="man.title">Every civilization leaves a clue. Every clue reveals another question.</h2>
+    </header>
+
+    <div class="trio reveal">
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt="">
+        <figcaption><span data-i18n="man.w1">Not history</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.09">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/cfdf8495-025a-43ef-9700-0bd7b0dc90d1.png" alt="">
+        <figcaption><span data-i18n="man.w2">A mystery</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="">
+        <figcaption><span data-i18n="man.w3">A mission</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="man-grid">
+      <div class="man-copy reveal">
+        <p data-i18n="man.p1"></p>
+        <p data-i18n="man.p2"></p>
+        <p data-i18n="man.p3"></p>
+      </div>
+      <aside class="man-quote reveal" data-d="1">
+        <blockquote data-i18n="man.quote"></blockquote>
+        <cite data-i18n="man.cite">The Explorer's Code</cite>
+      </aside>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b class="count" data-to="70">0</b><span data-i18n="man.s1">sites on the map</span></div>
+      <div class="stat"><b class="count" data-to="5">0</b><span data-i18n="man.s2">levels of the journey</span></div>
+      <div class="stat"><b class="count" data-to="12">0</b><span data-i18n="man.s3">explorers max per group</span></div>
+      <div class="stat"><b class="count" data-to="0" data-suffix="∞">0</b><span data-i18n="man.s4">questions to collect</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="sec alt" id="method">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/98b54792-b1bc-4279-97c7-07e8f8574015.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="met.kicker">The Method</p>
+      <h2 class="sec-title" data-i18n="met.title">Five steps. One transformation.</h2>
+      <p class="sec-lead" data-i18n="met.lead"></p>
+    </header>
+
+    <div class="trio reveal">
+      <figure class="trio-fig" data-parallax="0.06">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/c5dfb9e3-1500-4560-8a28-8dd09824312f.png" alt="">
+        <figcaption><span data-i18n="met.w1">Observe</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.1">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt="">
+        <figcaption><span data-i18n="met.w2">Question</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.06">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/98b54792-b1bc-4279-97c7-07e8f8574015.png" alt="">
+        <figcaption><span data-i18n="met.w3">Transform</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- ============ ATLAS / MAP ============ -->
+<section class="sec" id="atlas">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/6aa5943f-0d9b-4772-be4c-fc01d09ef18b.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="map.kicker">The Explorer's Map</p>
+      <h2 class="sec-title" data-i18n="map.title">Not a geographical map. A map of the search.</h2>
+      <p class="sec-lead" data-i18n="map.lead"></p>
+    </header>
+
+    <figure class="map-showcase reveal" data-lightbox="assets/worldmap.webp">
+      <img src="assets/worldmap.webp" alt="The Explorer's Map">
+      <figcaption>
+        <span class="ms-kick" data-i18n="map.msKick">The Explorer's Map</span>
+        <span class="ms-title" data-i18n="map.msTitle">Every expedition changes the map.<br>The most important one is the map within you.</span>
+        <span class="ms-hint" data-i18n="map.msHint">Click to enlarge</span>
+      </figcaption>
+    </figure>
+
+    <div class="trio reveal">
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0ccedf14-bf64-4d38-bd9f-9f01046758ec.png" alt="">
+        <figcaption><span data-i18n="map.w1">Megaliths</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.09">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/05130eb3-74f5-4333-aad4-62b0adb4b3d1.png" alt="">
+        <figcaption><span data-i18n="map.w2">Sacred lands</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0644d1d2-867d-4177-94d9-35a22ea00f02.png" alt="">
+        <figcaption><span data-i18n="map.w3">The deep</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="atlas-tools reveal">
+      <div class="chips" id="chips"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <input type="search" id="siteSearch" data-i18n-ph="map.search" placeholder="Search a site…" aria-label="Search">
+      </div>
+    </div>
+    <p class="atlas-count"><b id="atlasCount">0</b> <span data-i18n="map.count">sites shown</span></p>
+    <div class="atlas-grid" id="atlasGrid"></div>
+    <p class="note reveal" data-i18n="map.note"></p>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="sec alt" id="journal">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="jou.kicker">The Journal</p>
+      <h2 class="sec-title" data-i18n="jou.title">We don't give answers. We give better questions.</h2>
+      <p class="sec-lead" data-i18n="jou.lead"></p>
+    </header>
+
+    <div class="trio reveal">
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt="">
+        <figcaption><span data-i18n="jou.w1">Write</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.09">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/c5dfb9e3-1500-4560-8a28-8dd09824312f.png" alt="">
+        <figcaption><span data-i18n="jou.w2">Doubt</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/61d8e9d9-329a-458d-9f6f-2760ab8541f2.png" alt="">
+        <figcaption><span data-i18n="jou.w3">Return</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="flip-hint reveal" data-i18n="jou.hint">Turn the pages</p>
+    <div class="flips" id="flips"></div>
+  </div>
+</section>
+
+<!-- ============ LEVELS ============ -->
+<section class="sec" id="levels">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0a5bd643-e6ed-4468-a895-0248dc302550.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="lev.kicker">Levels of the Journey</p>
+      <h2 class="sec-title" data-i18n="lev.title">We don't sell tours. We hand you a mission.</h2>
+      <p class="sec-lead" data-i18n="lev.lead"></p>
+    </header>
+
+    <div class="trio reveal">
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0a5bd643-e6ed-4468-a895-0248dc302550.png" alt="">
+        <figcaption><span data-i18n="lev.w1">Earn</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.09">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/4864d5df-c30a-4919-862d-6adc659cc363.png" alt="">
+        <figcaption><span data-i18n="lev.w2">Descend</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/a8c13e8d-a506-48e9-8b38-29c47e68c3b4.png" alt="">
+        <figcaption><span data-i18n="lev.w3">Transmute</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="ladder" id="ladder"></div>
+
+    <div class="stone reveal">
+      <div class="stone-glow"></div>
+      <h3 data-i18n="lev.stoneT">The Philosopher's Stone</h3>
+      <p data-i18n="lev.stoneP"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASSPORT ============ -->
+<section class="sec alt" id="passport">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/ce1e72c8-dc4c-4b80-bca2-49b4d84266ea.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="pas.kicker">The Explorer Passport</p>
+      <h2 class="sec-title" data-i18n="pas.title">Your journey. Your story.</h2>
+      <p class="sec-lead" data-i18n="pas.lead"></p>
+    </header>
+
+    <div class="trio reveal">
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/ce1e72c8-dc4c-4b80-bca2-49b4d84266ea.png" alt="">
+        <figcaption><span data-i18n="pas.w1">Numbered</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.09">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/cfdf8495-025a-43ef-9700-0bd7b0dc90d1.png" alt="">
+        <figcaption><span data-i18n="pas.w2">Stamped</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="">
+        <figcaption><span data-i18n="pas.w3">Yours</span></figcaption>
+      </figure>
+    </div>
+
+    <figure class="map-showcase reveal" data-lightbox="assets/passport.webp">
+      <img src="assets/passport.webp" alt="Explorer Passport">
+      <figcaption>
+        <span class="ms-kick" data-i18n="pas.msKick">Explorer Passport</span>
+        <span class="ms-title" data-i18n="pas.msTitle">Every stamp is a step.<br>Every question, a key.</span>
+        <span class="ms-hint" data-i18n="map.msHint">Click to enlarge</span>
+      </figcaption>
+    </figure>
+
+    <div class="kit">
+      <div class="kit-col reveal">
+        <h3 data-i18n="pas.kitT">The Explorer Kit</h3>
+        <ul class="ticks" id="kitList"></ul>
+      </div>
+      <div class="kit-col reveal" data-d="1">
+        <h3 data-i18n="pas.codeT">The Explorer's Code</h3>
+        <ul class="ticks code" id="codeList"></ul>
+        <p class="kit-foot" data-i18n="pas.codeFoot"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPEDITION ============ -->
+<section class="sec" id="expedition">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/769085bf-c352-4c8f-a944-ff656e39acd2.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="exp.kicker">Featured Expedition</p>
+      <h2 class="sec-title exp-title"><span data-i18n="exp.title">The Balkan Enigma</span></h2>
+      <p class="sec-lead" data-i18n="exp.lead"></p>
+    </header>
+
+    <div class="exp-top">
+      <figure class="exp-poster reveal" data-lightbox="assets/poster.webp">
+        <img src="assets/poster.webp" alt="The Balkan Enigma">
+        <figcaption><span data-i18n="map.msHint">Click to enlarge</span></figcaption>
+      </figure>
+      <div class="exp-facts reveal" data-d="1">
+        <div class="fact"><b data-i18n="exp.f1v">8 days / 7 nights</b><span data-i18n="exp.f1k">Duration</span></div>
+        <div class="fact"><b data-i18n="exp.f2v">10 – 17 October 2026</b><span data-i18n="exp.f2k">Dates</span></div>
+        <div class="fact"><b data-i18n="exp.f3v">Max 8–12 explorers</b><span data-i18n="exp.f3k">Group</span></div>
+        <div class="fact"><b data-i18n="exp.f4v">Bosnia · Serbia · Romania · Bulgaria</b><span data-i18n="exp.f4k">Route</span></div>
+        <div class="prices">
+          <div class="price early">
+            <span class="p-k" data-i18n="exp.pEarlyK">Early Bird — until July 2026</span>
+            <span class="p-v">€2.990</span>
+            <span class="p-s" data-i18n="exp.perPerson">per person</span>
+          </div>
+          <div class="price">
+            <span class="p-k" data-i18n="exp.pRegK">Regular — after July 2026</span>
+            <span class="p-v">€3.690</span>
+            <span class="p-s" data-i18n="exp.perPerson">per person</span>
+          </div>
+        </div>
+        <p class="note small" data-i18n="exp.priceNote"></p>
+        <a href="#join" class="btn magnetic" data-i18n="exp.cta">Request your place</a>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal" data-i18n="exp.itinT">Day by day</h3>
+    <div class="days" id="days"></div>
+
+    <h3 class="sub-head reveal" data-i18n="exp.incT">What's included</h3>
+    <ul class="ticks two reveal" id="incList"></ul>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="sec alt" id="why">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt=""></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="why.kicker">The Community</p>
+      <h2 class="sec-title" data-i18n="why.title">Why Lost Civilizations Tours</h2>
+    </header>
+
+    <div class="trio reveal">
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="">
+        <figcaption><span data-i18n="why.w1">Small groups</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.09">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt="">
+        <figcaption><span data-i18n="why.w2">Real experts</span></figcaption>
+      </figure>
+      <figure class="trio-fig" data-parallax="0.05">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0644d1d2-867d-4177-94d9-35a22ea00f02.png" alt="">
+        <figcaption><span data-i18n="why.w3">Come back changed</span></figcaption>
+      </figure>
+    </div>
+
+    <ul class="ticks two reveal" id="whyList"></ul>
+
+    <h3 class="sub-head reveal" data-i18n="faq.title">Questions before the questions</h3>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="sec join" id="join">
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3435e49-11de-4980-b356-6cd9f556f0c5.png" alt=""></div>
+  <div class="wrap narrow">
+    <header class="sec-head reveal">
+      <p class="kicker" data-i18n="join.kicker">Ready to begin?</p>
+      <h2 class="sec-title" data-i18n="join.title">Lost civilizations are not lost. They are only forgotten.</h2>
+      <p class="sec-lead" data-i18n="join.lead">Will you be ready to remember?</p>
+    </header>
+
+    <form class="form reveal" id="form" novalidate>
+      <div class="f-row">
+        <label><span data-i18n="join.fName">Name</span><input type="text" name="name" required></label>
+        <label><span data-i18n="join.fEmail">Email</span><input type="email" name="email" required></label>
+      </div>
+      <div class="f-row">
+        <label><span data-i18n="join.fExp">Expedition</span>
+          <select name="expedition" id="fExp"></select>
+        </label>
+        <label><span data-i18n="join.fLang">Preferred language</span>
+          <select name="language" id="fLang">
+            <option value="English">English</option>
+            <option value="Español">Español</option>
+            <option value="Italiano">Italiano</option>
+          </select>
+        </label>
+      </div>
+      <label class="full"><span data-i18n="join.fMsg">Your question</span><textarea name="message" rows="4" data-i18n-ph="join.fMsgPh" placeholder="What do you most want to understand?"></textarea></label>
+      <button type="submit" class="btn magnetic" data-i18n="join.send">Send the request</button>
+      <p class="form-note" id="formNote" data-i18n="join.note"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="foot-logo" src="assets/logo.webp" alt="Lost Civilizations Tours">
+      <p class="foot-tag" data-i18n="foot.tag">Collect places. Collect questions. Discover yourself.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot.explore">Explore</h4>
+      <a href="#manifesto" data-i18n="nav.manifesto">Manifesto</a>
+      <a href="#atlas" data-i18n="nav.atlas">The Map</a>
+      <a href="#levels" data-i18n="nav.levels">Levels</a>
+      <a href="#passport" data-i18n="nav.passport">Passport</a>
+    </div>
+    <div>
+      <h4 data-i18n="foot.contact">Contact</h4>
+      <a href="mailto:info@lostcivilizationstours.com">info@lostcivilizationstours.com</a>
+      <a href="https://www.lostcivilizationstours.com" target="_blank" rel="noopener">www.lostcivilizationstours.com</a>
+      <p class="foot-small" data-i18n="foot.flights">International flights not included.</p>
+    </div>
+  </div>
+  <div class="wrap foot-bot">
+    <span>© <span id="year"></span> Lost Civilizations Tours</span>
+    <span data-i18n="foot.rights">All rights reserved.</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lb-close" aria-label="Close">×</button><img alt=""></div>
+<a href="#top" class="totop" id="totop" aria-label="Back to top">↑</a>
+
+<script src="app.js"></script>
+</body>
+</html>
