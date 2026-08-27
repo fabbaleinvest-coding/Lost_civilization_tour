@@ -26,6 +26,7 @@ const IMG = {
 ------------------------------------------------------------ */
 const I18N = {
 en:{
+ 'nav.menu':'Menu','nav.close':'Close','nav.langLabel':'Language','nav.sections':'Sections',
  'pre.txt':'Charting the route…',
  'nav.manifesto':'Manifesto','nav.method':'Method','nav.atlas':'The Map','nav.journal':'The Journal',
  'nav.levels':'Levels','nav.passport':'Passport','nav.expedition':'Expedition','nav.cta':'Join',
@@ -97,6 +98,7 @@ en:{
  'foot.flights':'International flights not included.','foot.rights':'All rights reserved.'
 },
 es:{
+ 'nav.menu':'Menú','nav.close':'Cerrar','nav.langLabel':'Idioma','nav.sections':'Secciones',
  'pre.txt':'Trazando la ruta…',
  'nav.manifesto':'Manifiesto','nav.method':'Método','nav.atlas':'El Mapa','nav.journal':'El Diario',
  'nav.levels':'Niveles','nav.passport':'Pasaporte','nav.expedition':'Expedición','nav.cta':'Únete',
@@ -168,6 +170,7 @@ es:{
  'foot.flights':'Vuelos internacionales no incluidos.','foot.rights':'Todos los derechos reservados.'
 },
 it:{
+ 'nav.menu':'Menu','nav.close':'Chiudi','nav.langLabel':'Lingua','nav.sections':'Sezioni',
  'pre.txt':'Tracciando la rotta…',
  'nav.manifesto':'Manifesto','nav.method':'Metodo','nav.atlas':'La Mappa','nav.journal':'Il Diario',
  'nav.levels':'Livelli','nav.passport':'Passaporto','nav.expedition':'Spedizione','nav.cta':'Unisciti',
@@ -478,7 +481,7 @@ function applyI18n(){
 function setLang(l){
   LANG = l;
   localStorage.setItem('lct_lang', l);
-  els('#lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang===l));
+  els('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang===l));
   document.body.style.opacity = '.45';
   setTimeout(()=>{ applyI18n(); document.body.style.opacity=''; }, 180);
 }
@@ -635,6 +638,7 @@ function renderFormOpts(){
 function renderAll(){
   renderMarquee(); renderSteps(); renderChips(); renderAtlas();
   renderFlips(); renderLadder(); renderLists(); renderDays(); renderFaq(); renderFormOpts();
+  renderDrawerNav();
   observeReveals(); observeLadder();
 }
 
@@ -682,6 +686,7 @@ function counters(){
 }
 
 function parallax(){
+  if(innerWidth <= 860 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const items = els('[data-parallax]');
   let ticking = false;
   const run = ()=>{
@@ -735,17 +740,63 @@ function navBehaviour(){
     let cur = '';
     secs.forEach(s=>{ if(y >= s.offsetTop - innerHeight*0.35) cur = s.id; });
     links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+    els('#drawerNav a').forEach(a=>a.classList.toggle('active', a.dataset.sec === cur));
   };
   addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  const burger = el('#burger'), menu = el('#navLinks');
-  burger.addEventListener('click',()=>{
-    burger.classList.toggle('on'); menu.classList.toggle('open');
+}
+
+/* ---------- mobile drawer ---------- */
+const NAVITEMS = ['manifesto','method','atlas','journal','levels','passport','expedition','join'];
+
+function renderDrawerNav(){
+  el('#drawerNav').innerHTML = NAVITEMS.map((id,i)=>`
+    <a href="#${id}" data-sec="${id}">
+      <span class="dn-n">${String(i+1).padStart(2,'0')}</span>
+      <span class="dn-t">${t(id==='join' ? 'nav.cta' : 'nav.'+id)}</span>
+    </a>`).join('');
+}
+
+let drawerOpen = false, lastFocus = null;
+function setDrawer(open){
+  const d = el('#drawer'), b = el('#drawerBack'), burger = el('#burger');
+  drawerOpen = open;
+  d.classList.toggle('on', open);
+  b.classList.toggle('on', open);
+  burger.classList.toggle('on', open);
+  d.setAttribute('aria-hidden', String(!open));
+  burger.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+  if(open){ lastFocus = document.activeElement; el('#drawerX').focus(); }
+  else if(lastFocus){ lastFocus.focus(); lastFocus = null; }
+}
+
+function drawerBehaviour(){
+  el('#burger').addEventListener('click', ()=>setDrawer(!drawerOpen));
+  el('#drawerX').addEventListener('click', ()=>setDrawer(false));
+  el('#drawerBack').addEventListener('click', ()=>setDrawer(false));
+  el('#drawerNav').addEventListener('click', e=>{ if(e.target.closest('a')) setDrawer(false); });
+  addEventListener('keydown', e=>{ if(e.key==='Escape' && drawerOpen) setDrawer(false); });
+  // keep focus inside the drawer while it is open
+  el('#drawer').addEventListener('keydown', e=>{
+    if(e.key!=='Tab') return;
+    const f = els('a[href],button:not([disabled])', el('#drawer'));
+    if(!f.length) return;
+    const first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   });
-  menu.addEventListener('click',e=>{
-    if(e.target.tagName==='A'){ burger.classList.remove('on'); menu.classList.remove('open'); }
-  });
+  // close if the viewport grows past the mobile breakpoint
+  addEventListener('resize', ()=>{ if(innerWidth > 1080 && drawerOpen) setDrawer(false); });
+}
+
+function actionBar(){
+  const bar = el('#mbar');
+  document.body.classList.add('has-bar');
+  const onScroll = ()=>{ bar.classList.toggle('on', scrollY > innerHeight * 0.6 && !drawerOpen); };
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 }
 
 function lightbox(){
@@ -798,12 +849,12 @@ function preloader(){
 ------------------------------------------------------------ */
 document.addEventListener('DOMContentLoaded',()=>{
   el('#year').textContent = new Date().getFullYear();
-  els('#lang button').forEach(b=>{
+  els('.lang button').forEach(b=>{
     b.addEventListener('click',()=>setLang(b.dataset.lang));
     b.classList.toggle('on', b.dataset.lang===LANG);
   });
   applyI18n();
   el('#siteSearch').addEventListener('input', renderAtlas);
-  navBehaviour(); parallax(); cursor(); magnetic();
+  navBehaviour(); drawerBehaviour(); actionBar(); parallax(); cursor(); magnetic();
   lightbox(); formHandler(); counters(); preloader();
 });

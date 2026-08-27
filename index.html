@@ -50,7 +50,7 @@
       <i>Tours</i>
     </span>
   </a>
-  <nav class="nav-links" id="navLinks">
+  <nav class="nav-links" aria-label="Primary">
     <a href="#manifesto" data-i18n="nav.manifesto">Manifesto</a>
     <a href="#method" data-i18n="nav.method">Method</a>
     <a href="#atlas" data-i18n="nav.atlas">The Map</a>
@@ -60,15 +60,44 @@
     <a href="#expedition" data-i18n="nav.expedition">Expedition</a>
   </nav>
   <div class="nav-right">
-    <div class="lang" id="lang" role="group" aria-label="Language">
+    <div class="lang" role="group" aria-label="Language">
       <button data-lang="en" class="on">EN</button>
       <button data-lang="es">ES</button>
       <button data-lang="it">IT</button>
     </div>
-    <a href="#join" class="btn btn-sm magnetic" data-i18n="nav.cta">Join</a>
-    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    <a href="#join" class="btn btn-sm magnetic nav-cta" data-i18n="nav.cta">Join</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+      <i></i><i></i><i></i>
+    </button>
   </div>
 </header>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="drawer-back" id="drawerBack"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">
+  <div class="drawer-head">
+    <span class="drawer-kick" data-i18n="nav.menu">Menu</span>
+    <button class="drawer-x" id="drawerX" aria-label="Close">&times;</button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav" aria-label="Mobile"></nav>
+  <div class="drawer-foot">
+    <span class="drawer-k" data-i18n="nav.langLabel">Language</span>
+    <div class="lang wide" role="group" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="it">IT</button>
+    </div>
+    <a href="#join" class="btn drawer-cta" data-i18n="nav.cta">Join</a>
+    <a href="mailto:info@lostcivilizationstours.com" class="drawer-mail">info@lostcivilizationstours.com</a>
+    <p class="drawer-tag" data-i18n="foot.tag">Collect places. Collect questions. Discover yourself.</p>
+  </div>
+</aside>
+
+<!-- ============ MOBILE ACTION BAR ============ -->
+<div class="mbar" id="mbar">
+  <a href="#expedition" class="mbar-cta" data-i18n="hero.cta1">Begin the expedition</a>
+  <a href="#top" class="mbar-top" aria-label="Top">&uarr;</a>
+</div>
 
 <main id="top">
 
@@ -104,7 +133,7 @@
 
 <!-- ============ MANIFESTO ============ -->
 <section class="sec" id="manifesto">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="man.kicker">The Manifesto</p>
@@ -113,15 +142,15 @@
 
     <div class="trio reveal">
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="man.w1">Not history</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.09">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/cfdf8495-025a-43ef-9700-0bd7b0dc90d1.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/cfdf8495-025a-43ef-9700-0bd7b0dc90d1.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="man.w2">A mystery</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="man.w3">A mission</span></figcaption>
       </figure>
     </div>
@@ -149,7 +178,7 @@
 
 <!-- ============ METHOD ============ -->
 <section class="sec alt" id="method">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/98b54792-b1bc-4279-97c7-07e8f8574015.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/98b54792-b1bc-4279-97c7-07e8f8574015.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="met.kicker">The Method</p>
@@ -159,15 +188,15 @@
 
     <div class="trio reveal">
       <figure class="trio-fig" data-parallax="0.06">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/c5dfb9e3-1500-4560-8a28-8dd09824312f.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/c5dfb9e3-1500-4560-8a28-8dd09824312f.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="met.w1">Observe</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.1">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="met.w2">Question</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.06">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/98b54792-b1bc-4279-97c7-07e8f8574015.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/98b54792-b1bc-4279-97c7-07e8f8574015.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="met.w3">Transform</span></figcaption>
       </figure>
     </div>
@@ -178,7 +207,7 @@
 
 <!-- ============ ATLAS / MAP ============ -->
 <section class="sec" id="atlas">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/6aa5943f-0d9b-4772-be4c-fc01d09ef18b.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/6aa5943f-0d9b-4772-be4c-fc01d09ef18b.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="map.kicker">The Explorer's Map</p>
@@ -197,15 +226,15 @@
 
     <div class="trio reveal">
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0ccedf14-bf64-4d38-bd9f-9f01046758ec.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0ccedf14-bf64-4d38-bd9f-9f01046758ec.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="map.w1">Megaliths</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.09">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/05130eb3-74f5-4333-aad4-62b0adb4b3d1.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/05130eb3-74f5-4333-aad4-62b0adb4b3d1.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="map.w2">Sacred lands</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0644d1d2-867d-4177-94d9-35a22ea00f02.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0644d1d2-867d-4177-94d9-35a22ea00f02.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="map.w3">The deep</span></figcaption>
       </figure>
     </div>
@@ -225,7 +254,7 @@
 
 <!-- ============ JOURNAL ============ -->
 <section class="sec alt" id="journal">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="jou.kicker">The Journal</p>
@@ -235,15 +264,15 @@
 
     <div class="trio reveal">
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/31f3c5eb-7a8e-4399-827f-0c0e8e518c2e.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="jou.w1">Write</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.09">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/c5dfb9e3-1500-4560-8a28-8dd09824312f.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/c5dfb9e3-1500-4560-8a28-8dd09824312f.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="jou.w2">Doubt</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/61d8e9d9-329a-458d-9f6f-2760ab8541f2.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/61d8e9d9-329a-458d-9f6f-2760ab8541f2.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="jou.w3">Return</span></figcaption>
       </figure>
     </div>
@@ -255,7 +284,7 @@
 
 <!-- ============ LEVELS ============ -->
 <section class="sec" id="levels">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0a5bd643-e6ed-4468-a895-0248dc302550.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0a5bd643-e6ed-4468-a895-0248dc302550.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="lev.kicker">Levels of the Journey</p>
@@ -265,15 +294,15 @@
 
     <div class="trio reveal">
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0a5bd643-e6ed-4468-a895-0248dc302550.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0a5bd643-e6ed-4468-a895-0248dc302550.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="lev.w1">Earn</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.09">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/4864d5df-c30a-4919-862d-6adc659cc363.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/4864d5df-c30a-4919-862d-6adc659cc363.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="lev.w2">Descend</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/a8c13e8d-a506-48e9-8b38-29c47e68c3b4.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/a8c13e8d-a506-48e9-8b38-29c47e68c3b4.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="lev.w3">Transmute</span></figcaption>
       </figure>
     </div>
@@ -290,7 +319,7 @@
 
 <!-- ============ PASSPORT ============ -->
 <section class="sec alt" id="passport">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/ce1e72c8-dc4c-4b80-bca2-49b4d84266ea.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/ce1e72c8-dc4c-4b80-bca2-49b4d84266ea.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="pas.kicker">The Explorer Passport</p>
@@ -300,15 +329,15 @@
 
     <div class="trio reveal">
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/ce1e72c8-dc4c-4b80-bca2-49b4d84266ea.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/ce1e72c8-dc4c-4b80-bca2-49b4d84266ea.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="pas.w1">Numbered</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.09">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/cfdf8495-025a-43ef-9700-0bd7b0dc90d1.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/cfdf8495-025a-43ef-9700-0bd7b0dc90d1.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="pas.w2">Stamped</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="pas.w3">Yours</span></figcaption>
       </figure>
     </div>
@@ -338,7 +367,7 @@
 
 <!-- ============ EXPEDITION ============ -->
 <section class="sec" id="expedition">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/769085bf-c352-4c8f-a944-ff656e39acd2.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/769085bf-c352-4c8f-a944-ff656e39acd2.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="exp.kicker">Featured Expedition</p>
@@ -348,7 +377,7 @@
 
     <div class="exp-top">
       <figure class="exp-poster reveal" data-lightbox="assets/poster.webp">
-        <img src="assets/poster.webp" alt="The Balkan Enigma">
+        <img src="assets/poster.webp" alt="The Balkan Enigma" loading="lazy" decoding="async">
         <figcaption><span data-i18n="map.msHint">Click to enlarge</span></figcaption>
       </figure>
       <div class="exp-facts reveal" data-d="1">
@@ -383,7 +412,7 @@
 
 <!-- ============ WHY ============ -->
 <section class="sec alt" id="why">
-  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt=""></div>
+  <div class="sec-bg"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="kicker" data-i18n="why.kicker">The Community</p>
@@ -392,15 +421,15 @@
 
     <div class="trio reveal">
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/f3f42ed6-9b06-4ac4-baad-243393cf557d.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="why.w1">Small groups</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.09">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/73161b5e-094b-4e68-b52d-caf54c13a9e4.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="why.w2">Real experts</span></figcaption>
       </figure>
       <figure class="trio-fig" data-parallax="0.05">
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0644d1d2-867d-4177-94d9-35a22ea00f02.png" alt="">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/0644d1d2-867d-4177-94d9-35a22ea00f02.png" alt="" loading="lazy" decoding="async">
         <figcaption><span data-i18n="why.w3">Come back changed</span></figcaption>
       </figure>
     </div>
@@ -452,7 +481,7 @@
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <img class="foot-logo" src="assets/logo.webp" alt="Lost Civilizations Tours">
+      <img class="foot-logo" src="assets/logo.webp" loading="lazy" decoding="async" alt="Lost Civilizations Tours">
       <p class="foot-tag" data-i18n="foot.tag">Collect places. Collect questions. Discover yourself.</p>
     </div>
     <div>
