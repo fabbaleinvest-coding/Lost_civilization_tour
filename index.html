@@ -453,8 +453,8 @@
 
     <form class="form reveal" id="form" novalidate>
       <div class="f-row">
-        <label><span data-i18n="join.fName">Name</span><input type="text" name="name" required></label>
-        <label><span data-i18n="join.fEmail">Email</span><input type="email" name="email" required></label>
+        <label><span data-i18n="join.fName">Name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label><span data-i18n="join.fEmail">Email</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
       </div>
       <div class="f-row">
         <label><span data-i18n="join.fExp">Expedition</span>
@@ -469,8 +469,20 @@
         </label>
       </div>
       <label class="full"><span data-i18n="join.fMsg">Your question</span><textarea name="message" rows="4" data-i18n-ph="join.fMsgPh" placeholder="What do you most want to understand?"></textarea></label>
-      <button type="submit" class="btn magnetic" data-i18n="join.send">Send the request</button>
-      <p class="form-note" id="formNote" data-i18n="join.note"></p>
+
+      <!-- spam trap: hidden from people, tempting to bots -->
+      <div class="f-hp" aria-hidden="true">
+        <label>Website<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <label class="f-check">
+        <input type="checkbox" name="consent" id="fConsent">
+        <span class="f-check-t" data-i18n="join.consent">I agree to be contacted about this expedition.</span>
+      </label>
+
+      <button type="submit" class="btn magnetic" id="formBtn" data-i18n="join.send">Send the request</button>
+      <p class="form-note" id="formNote" role="status" aria-live="polite" data-i18n="join.note"></p>
+      <p class="form-privacy" data-i18n="join.privacy"></p>
     </form>
   </div>
 </section>

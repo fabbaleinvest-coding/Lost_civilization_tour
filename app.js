@@ -1,6 +1,17 @@
 /* ============================================================
    LOST CIVILIZATIONS TOURS — app
    ============================================================ */
+/* ------------------------------------------------------------
+   FORM BACKEND
+   Paste your Formspree endpoint here and the form goes live.
+   Example: 'https://formspree.io/f/xxxxxxxx'
+   Leave it empty and the form falls back to opening the visitor's
+   mail client, so the site never ships with a dead contact form.
+   Works with any endpoint that accepts a JSON POST (Formspree,
+   Web3Forms, FormCatch, or your own /api route).
+------------------------------------------------------------ */
+const FORM_ENDPOINT = '';
+
 const CDN = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3DM5GSQsJZdKE0WLc3fIXqPJ7fB/';
 const IMG = {
   hero:    CDN + 'f3435e49-11de-4980-b356-6cd9f556f0c5.png',
@@ -26,6 +37,12 @@ const IMG = {
 ------------------------------------------------------------ */
 const I18N = {
 en:{
+ 'join.consent':'I agree to be contacted about this expedition.',
+ 'join.consentErr':'Please tick the consent box so we may reply to you.',
+ 'join.privacy':'We use your details only to answer this request. No newsletter, no sharing with third parties. Ask us to delete them at any time.',
+ 'join.sending':'Sending…',
+ 'join.okSent':'Request received. We reply within two working days — see you on the map.',
+ 'join.errNet':'The request could not be sent. Your mail client is opening instead, or write to info@lostcivilizationstours.com.',
  'nav.menu':'Menu','nav.close':'Close','nav.langLabel':'Language','nav.sections':'Sections',
  'pre.txt':'Charting the route…',
  'nav.manifesto':'Manifesto','nav.method':'Method','nav.atlas':'The Map','nav.journal':'The Journal',
@@ -98,6 +115,12 @@ en:{
  'foot.flights':'International flights not included.','foot.rights':'All rights reserved.'
 },
 es:{
+ 'join.consent':'Acepto ser contactado sobre esta expedición.',
+ 'join.consentErr':'Marca la casilla de consentimiento para que podamos responderte.',
+ 'join.privacy':'Usamos tus datos solo para responder a esta solicitud. Sin newsletter y sin cederlos a terceros. Puedes pedirnos que los borremos cuando quieras.',
+ 'join.sending':'Enviando…',
+ 'join.okSent':'Solicitud recibida. Respondemos en dos días laborables: nos vemos en el mapa.',
+ 'join.errNet':'No se ha podido enviar la solicitud. Se abrirá tu cliente de correo, o escribe a info@lostcivilizationstours.com.',
  'nav.menu':'Menú','nav.close':'Cerrar','nav.langLabel':'Idioma','nav.sections':'Secciones',
  'pre.txt':'Trazando la ruta…',
  'nav.manifesto':'Manifiesto','nav.method':'Método','nav.atlas':'El Mapa','nav.journal':'El Diario',
@@ -170,6 +193,12 @@ es:{
  'foot.flights':'Vuelos internacionales no incluidos.','foot.rights':'Todos los derechos reservados.'
 },
 it:{
+ 'join.consent':'Acconsento a essere contattato riguardo a questa spedizione.',
+ 'join.consentErr':'Spunta la casella del consenso così possiamo risponderti.',
+ 'join.privacy':'Usiamo i tuoi dati solo per rispondere a questa richiesta. Niente newsletter, nessuna cessione a terzi. Puoi chiederci di cancellarli quando vuoi.',
+ 'join.sending':'Invio in corso…',
+ 'join.okSent':'Richiesta ricevuta. Rispondiamo entro due giorni lavorativi: ci vediamo sulla mappa.',
+ 'join.errNet':'Non è stato possibile inviare la richiesta. Si apre il tuo client di posta, oppure scrivi a info@lostcivilizationstours.com.',
  'nav.menu':'Menu','nav.close':'Chiudi','nav.langLabel':'Lingua','nav.sections':'Sezioni',
  'pre.txt':'Tracciando la rotta…',
  'nav.manifesto':'Manifesto','nav.method':'Metodo','nav.atlas':'La Mappa','nav.journal':'Il Diario',
@@ -810,25 +839,83 @@ function lightbox(){
 }
 
 function formHandler(){
-  const f = el('#form'), note = el('#formNote');
-  f.addEventListener('submit', e=>{
-    e.preventDefault();
-    const d = new FormData(f);
-    const name = (d.get('name')||'').trim(), mail = (d.get('email')||'').trim();
-    const ok = name.length>1 && /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mail);
-    el('[name=name]',f).classList.toggle('err', name.length<=1);
-    el('[name=email]',f).classList.toggle('err', !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mail));
-    if(!ok){ note.textContent = t('join.err'); note.classList.remove('ok'); return; }
+  const f = el('#form'), note = el('#formNote'), btn = el('#formBtn');
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+
+  const say = (key, kind)=>{
+    note.textContent = t(key);
+    note.classList.toggle('ok', kind === 'ok');
+    note.classList.toggle('bad', kind === 'bad');
+  };
+
+  const mailtoFallback = p =>{
     const body = [
-      `Name: ${name}`, `Email: ${mail}`,
-      `Expedition: ${d.get('expedition')}`, `Language: ${d.get('language')}`,
-      '', `${d.get('message')||''}`
+      `Name: ${p.name}`, `Email: ${p.email}`,
+      `Expedition: ${p.expedition}`, `Language: ${p.language}`,
+      '', p.message || ''
     ].join('\n');
     location.href = 'mailto:info@lostcivilizationstours.com'
-      + '?subject=' + encodeURIComponent('Expedition request — ' + d.get('expedition'))
+      + '?subject=' + encodeURIComponent('Expedition request — ' + p.expedition)
       + '&body=' + encodeURIComponent(body);
-    note.textContent = t('join.ok'); note.classList.add('ok');
+  };
+
+  f.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const d = new FormData(f);
+
+    // bot filled the hidden field: pretend all is well, send nothing
+    if((d.get('_gotcha') || '').trim()){ say('join.okSent','ok'); f.reset(); return; }
+
+    const p = {
+      name: (d.get('name')||'').trim(),
+      email: (d.get('email')||'').trim(),
+      expedition: d.get('expedition') || '',
+      language: d.get('language') || '',
+      message: (d.get('message')||'').trim()
+    };
+
+    const badName = p.name.length < 2, badMail = !EMAIL_RE.test(p.email);
+    el('[name=name]', f).classList.toggle('err', badName);
+    el('[name=email]', f).classList.toggle('err', badMail);
+    if(badName || badMail){ say('join.err','bad'); return; }
+    if(!el('#fConsent').checked){ say('join.consentErr','bad'); return; }
+
+    // no endpoint configured yet — keep the form usable
+    if(!FORM_ENDPOINT){ mailtoFallback(p); say('join.ok','ok'); return; }
+
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = t('join.sending');
+    say('join.sending');
+
+    try{
+      const res = await fetch(FORM_ENDPOINT, {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+        body: JSON.stringify({
+          ...p,
+          _subject: 'Expedition request — ' + p.expedition,
+          page_language: LANG,
+          sent_at: new Date().toISOString()
+        })
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      f.reset();
+      els('.err', f).forEach(n=>n.classList.remove('err'));
+      say('join.okSent','ok');
+    }catch(err){
+      console.error('Form submission failed:', err);
+      say('join.errNet','bad');
+      mailtoFallback(p);
+    }finally{
+      btn.disabled = false;
+      btn.textContent = label;
+    }
   });
+
+  // clear the error outline as soon as the visitor starts fixing it
+  els('input,textarea,select', f).forEach(n=>
+    n.addEventListener('input', ()=>n.classList.remove('err')));
 }
 
 function preloader(){

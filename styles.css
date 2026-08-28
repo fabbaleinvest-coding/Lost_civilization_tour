@@ -651,3 +651,24 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){
   .drawer,.drawer-nav a,.mbar{transition:none!important}
 }
+
+/* ---------- contact form: spam trap, consent, states ---------- */
+.f-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-check{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px;
+  margin:4px 0 22px;cursor:pointer}
+.f-check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin-top:1px;
+  border:1px solid var(--line);background:rgba(8,7,10,.6);display:grid;place-items:center;
+  cursor:pointer;transition:border-color .3s,background .3s}
+.f-check input:checked{border-color:var(--gold);background:rgba(201,162,74,.16)}
+.f-check input:checked::after{content:"✓";color:var(--gold-l);font-size:13px;line-height:1}
+.f-check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.f-check-t{font-family:var(--f-ser)!important;font-size:15.5px!important;text-transform:none!important;
+  letter-spacing:0!important;color:var(--txt-dim)!important;line-height:1.5}
+.form button[disabled]{opacity:.55;cursor:wait}
+.form-note.bad{color:#d98166}
+.form-privacy{margin-top:14px;font-size:13px;line-height:1.6;color:var(--txt-dim);opacity:.75;max-width:60ch}
+@media (max-width:860px){
+  .f-check{margin-bottom:18px}
+  .f-check input{width:26px;height:26px}
+  .f-check-t{font-size:15px!important}
+}

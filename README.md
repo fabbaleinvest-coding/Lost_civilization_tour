@@ -50,5 +50,52 @@ la massima qualità sostituiscili con gli originali mantenendo gli stessi nomi.
   aggiorna `exp.pEarlyK` / `exp.pRegK` in `app.js` quando definisci il nuovo listino.
 - I luoghi "sacri ed energetici" sono presentati come tradizioni e credenze, non come
   fatti accertati — scelta deliberata, coerente con il posizionamento del brand.
-- Il form di contatto apre il client di posta dell'utente (mailto). Per raccogliere i
-  lead in un database serve un backend: Vercel Forms, Formspree o una route serverless.
+- I luoghi "sacri ed energetici" sono presentati come tradizioni e credenze, non come
+  fatti accertati.
+
+
+## Attivare il form contatti
+
+Il form funziona gia' cosi' com'e': senza endpoint configurato apre il client di posta
+del visitatore. Nessun form morto in produzione. Per raccogliere davvero i lead:
+
+1. Crea un form su [formspree.io](https://formspree.io) (piano free: 50 invii/mese)
+2. Imposta come destinatario `info@lostcivilizationstours.com`
+3. Copia l'endpoint, tipo `https://formspree.io/f/xxxxxxxx`
+4. Aprilo in `app.js`, prima riga utile del file:
+
+```js
+const FORM_ENDPOINT = 'https://formspree.io/f/xxxxxxxx';
+```
+
+5. Commit e push: Vercel ridispiega da solo
+
+Vercel non ha una gestione form nativa, quindi serve un servizio esterno o una route
+serverless. L'endpoint e' agnostico: qualunque servizio che accetti una POST JSON va
+bene (Formspree, Web3Forms, FormCatch) e lo stesso vale per una tua `/api/lead`.
+
+### Cosa arriva
+
+```json
+{
+  "name": "...", "email": "...", "expedition": "...", "language": "...",
+  "message": "...", "page_language": "it", "sent_at": "2026-08-28T16:00:00.000Z"
+}
+```
+
+`page_language` e' la lingua in cui il visitatore stava navigando: utile per capire da
+quale mercato arrivano le richieste, indipendentemente dalla lingua che ha scelto per
+essere ricontattato.
+
+### Antispam e privacy
+
+Il form include un campo trappola `_gotcha`, invisibile alle persone ma compilato dai
+bot: se risulta pieno l'invio viene scartato in silenzio. Serve, perche' il piano free
+di Formspree non filtra lo spam.
+
+C'e' anche una checkbox di consenso obbligatoria e una nota privacy: stai raccogliendo
+dati personali di residenti UE, quindi il consenso esplicito non e' opzionale. Se
+aggiungi il form a una newsletter serve un consenso separato, non basta questo.
+
+Se l'invio fallisce per un problema di rete, il form ripiega sul client di posta invece
+di perdere la richiesta.
